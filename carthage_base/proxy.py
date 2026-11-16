@@ -486,10 +486,13 @@ class ProxyProtocol(MachineModel, template=True):
         self.proxy_config = await self.ainjector.get_instance_async(ProxyConfig)
         self.proxy_config.set_server(self)
 
-    async def async_ready(self):
-        await self.resolve_model(False)
+    async def register_proxied_models(self):
         for model in self.proxy_config.proxied_models:
             await model.register_proxy_map(self.proxy_config)
+
+    async def async_ready(self):
+        await self.resolve_model(False)
+        await self.register_proxied_models()
         await self.setup_certificate_info()
         await super().async_ready()
 
