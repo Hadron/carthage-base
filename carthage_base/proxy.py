@@ -330,7 +330,7 @@ class CertbotCertRole(ImageRole, SetupTaskMixin, AsyncInjectable):
             fn.parent.mkdir(parents=True, exist_ok=True)
             with fn.open('w') as f:
                 f.write('#!/bin/bash\n\n' + cb_config['deploy_hook'] + '\n')
-            await self.run_command('chmod', 'a+x', str(fn))
+            await self.run_command('chmod', 'a+x', f"/{fn.relative_to(self.path)}")
 
         @setup_task("get certificates")
         async def get_certificates(self):
